@@ -108,7 +108,7 @@ export function DoctorPatientsDrawer({
   return (
     <>
       <div
-        className="fixed inset-0 z-40 flex justify-end bg-slate-900/45 backdrop-blur-[1px]"
+        className="fixed inset-0 z-40 !mt-0 flex justify-end bg-slate-900/45 backdrop-blur-[1px]"
         role="dialog"
         aria-modal="true"
         aria-label={`Patients assigned to ${doctor.name}`}
