@@ -37,44 +37,90 @@ export const RecentPatientsCard = React.memo(function RecentPatientsCard({
           No recent patient visits recorded yet.
         </p>
       ) : (
-        <div className="divide-y divide-[#E2E8F0] dark:divide-[#1F2937]">
-          {patients.slice(0, 5).map((patient) => {
-            const doctorInfo =
-              typeof patient.doctorId === 'object' && patient.doctorId !== null
-                ? patient.doctorId
-                : null;
+        <>
+          <div className="hidden overflow-x-auto sm:block">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold uppercase tracking-wide text-[#64748B] dark:border-[#1F2937] dark:text-[#94A3B8]">
+                  <th className="pb-2.5 pr-3">Patient</th>
+                  <th className="pb-2.5 pr-3">Diagnosis</th>
+                  <th className="pb-2.5 pr-3">Condition</th>
+                  <th className="pb-2.5 pr-3">Doctor</th>
+                  <th className="pb-2.5 text-right">Date</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1F2937]">
+                {patients.slice(0, 5).map((patient) => {
+                  const doctorInfo =
+                    typeof patient.doctorId === 'object' && patient.doctorId !== null
+                      ? patient.doctorId
+                      : null;
 
-            return (
-              <div
-                key={patient._id}
-                className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <InitialAvatar name={patient.name} size="sm" />
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-                      {patient.name}
-                    </p>
-                    <p className="truncate text-xs text-[#64748B] dark:text-[#94A3B8]">
-                      {patient.diagnosis}
-                      {doctorInfo ? ` • ${doctorInfo.name}` : ''}
-                    </p>
+                  return (
+                    <tr
+                      key={patient._id}
+                      className="transition-colors hover:bg-[#F8FAFC] dark:hover:bg-[#1F2937]/40"
+                    >
+                      <td className="py-2.5 pr-3">
+                        <div className="flex items-center gap-2.5">
+                          <InitialAvatar name={patient.name} size="sm" />
+                          <span className="max-w-[115px] truncate font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                            {patient.name}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="max-w-[130px] truncate py-2.5 pr-3 text-[#475569] dark:text-[#CBD5E1]">
+                        {patient.diagnosis}
+                      </td>
+                      <td className="py-2.5 pr-3">
+                        <ConditionBadge condition={patient.condition} />
+                      </td>
+                      <td className="max-w-[125px] truncate py-2.5 pr-3 text-[#475569] dark:text-[#CBD5E1]">
+                        {doctorInfo ? doctorInfo.name : '—'}
+                      </td>
+                      <td className="whitespace-nowrap py-2.5 text-right tabular-nums text-[#64748B] dark:text-[#94A3B8]">
+                        {new Date(patient.visitDate).toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: '2-digit',
+                        })}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="divide-y divide-[#E2E8F0] sm:hidden dark:divide-[#1F2937]">
+            {patients.slice(0, 5).map((patient) => {
+              const doctorInfo =
+                typeof patient.doctorId === 'object' && patient.doctorId !== null
+                  ? patient.doctorId
+                  : null;
+
+              return (
+                <div
+                  key={patient._id}
+                  className="flex flex-wrap items-center justify-between gap-2 py-2.5 first:pt-1 last:pb-1"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <InitialAvatar name={patient.name} size="sm" />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                        {patient.name}
+                      </p>
+                      <p className="truncate text-xs text-[#64748B] dark:text-[#94A3B8]">
+                        {patient.diagnosis}
+                        {doctorInfo ? ` • ${doctorInfo.name}` : ''}
+                      </p>
+                    </div>
                   </div>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-2.5">
                   <ConditionBadge condition={patient.condition} />
-                  <span className="hidden text-xs tabular-nums text-[#64748B] sm:inline dark:text-[#94A3B8]">
-                    {new Date(patient.visitDate).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                    })}
-                  </span>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        </>
       )}
     </div>
   );

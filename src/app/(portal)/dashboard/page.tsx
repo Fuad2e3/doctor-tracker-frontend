@@ -97,77 +97,77 @@ export default function DashboardPage() {
         <>
           {/* KPI Summary Row */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 transition-colors hover:border-teal-300 dark:border-[#1F2937] dark:bg-[#111827] dark:hover:border-teal-800">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 transition-colors hover:border-teal-300 dark:border-[#1F2937] dark:bg-[#111827] dark:hover:border-teal-800">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-[#64748B] dark:text-[#94A3B8]">
+                <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                   Total Doctors
                 </span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F0FDFA] text-[#0D9488] dark:bg-[#042F2E] dark:text-[#14B8A6]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F0FDFA] text-[#0D9488] dark:bg-[#042F2E] dark:text-[#14B8A6]">
                   <Stethoscope className="h-4 w-4" />
                 </span>
               </div>
-              <div className="mt-3 flex items-baseline gap-2.5">
-                <span className="text-3xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
+              <div className="mt-2 flex items-baseline gap-2">
+                <span className="text-2xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                   {data.summary.totalDoctors}
                 </span>
-                <span className="whitespace-nowrap rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium tabular-nums text-emerald-700 dark:bg-emerald-950/90 dark:text-emerald-300">
+                <span className="whitespace-nowrap rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium tabular-nums text-emerald-700 dark:bg-emerald-950/90 dark:text-emerald-300">
                   +{data.summary.newDoctorsInRange} in range
                 </span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 dark:border-[#1F2937] dark:bg-[#111827]">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-[#64748B] dark:text-[#94A3B8]">
+                <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                   Total Patients
                 </span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400">
                   <Users className="h-4 w-4" />
                 </span>
               </div>
-              <div className="mt-3 flex items-baseline gap-2.5">
-                <span className="text-3xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
+              <div className="mt-2 flex items-baseline gap-2">
+                <span className="text-2xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                   {data.summary.totalPatients.toLocaleString()}
                 </span>
-                <span className="whitespace-nowrap rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium tabular-nums text-emerald-700 dark:bg-emerald-950/90 dark:text-emerald-300">
+                <span className="whitespace-nowrap rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium tabular-nums text-emerald-700 dark:bg-emerald-950/90 dark:text-emerald-300">
                   +{data.summary.newPatientsInRange} visits
                 </span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 dark:border-[#1F2937] dark:bg-[#111827]">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-[#64748B] dark:text-[#94A3B8]">
+                <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                   Avg Patients / Doctor
                 </span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                   <Activity className="h-4 w-4" />
                 </span>
               </div>
-              <div className="mt-3 flex items-baseline gap-2.5">
-                <span className="text-3xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
+              <div className="mt-2 flex items-baseline gap-2">
+                <span className="text-2xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                   {data.summary.avgPatientsPerDoctor}
                 </span>
-                <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+                <span className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                   caseload ratio
                 </span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 dark:border-[#1F2937] dark:bg-[#111827]">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-[#64748B] dark:text-[#94A3B8]">
+                <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                   Critical Cases
                 </span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600 dark:bg-red-950/70 dark:text-red-400">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-600 dark:bg-red-950/70 dark:text-red-400">
                   <AlertTriangle className="h-4 w-4" />
                 </span>
               </div>
-              <div className="mt-3 flex items-baseline gap-2.5">
-                <span className="text-3xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
+              <div className="mt-2 flex items-baseline gap-2">
+                <span className="text-2xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                   {data.summary.criticalPatients}
                 </span>
-                <span className="whitespace-nowrap rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-950/90 dark:text-red-300">
+                <span className="whitespace-nowrap rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-medium text-red-700 dark:bg-red-950/90 dark:text-red-300">
                   Priority care
                 </span>
               </div>
@@ -175,7 +175,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Primary Charts */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <AdmissionsTrendChart data={data.dateBasedStats} />
             </div>
@@ -185,7 +185,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Secondary Breakdown & Recent Patient Visits */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <ConditionBreakdownChart data={data.conditionBreakdown} />
             </div>

@@ -50,7 +50,7 @@ export const AdmissionsTrendChart = React.memo(function AdmissionsTrendChart({
         </div>
       </div>
 
-      <div className="h-[230px] w-full">
+      <div className="h-[210px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
             <defs>
