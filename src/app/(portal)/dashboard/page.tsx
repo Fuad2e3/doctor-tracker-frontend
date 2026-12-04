@@ -42,7 +42,7 @@ export default function DashboardPage() {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -97,16 +97,16 @@ export default function DashboardPage() {
         <>
           {/* KPI Summary Row */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 transition-colors hover:border-teal-300 dark:border-[#1F2937] dark:bg-[#111827] dark:hover:border-teal-800">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-3.5 transition-colors hover:border-teal-300 dark:border-[#1F2937] dark:bg-[#111827] dark:hover:border-teal-800">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                   Total Doctors
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F0FDFA] text-[#0D9488] dark:bg-[#042F2E] dark:text-[#14B8A6]">
-                  <Stethoscope className="h-4 w-4" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F0FDFA] text-[#0D9488] dark:bg-[#042F2E] dark:text-[#14B8A6]">
+                  <Stethoscope className="h-3.5 w-3.5" />
                 </span>
               </div>
-              <div className="mt-2 flex items-baseline gap-2">
+              <div className="mt-1.5 flex items-baseline gap-2">
                 <span className="text-2xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                   {data.summary.totalDoctors}
                 </span>
@@ -116,16 +116,16 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-3.5 dark:border-[#1F2937] dark:bg-[#111827]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                   Total Patients
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400">
-                  <Users className="h-4 w-4" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400">
+                  <Users className="h-3.5 w-3.5" />
                 </span>
               </div>
-              <div className="mt-2 flex items-baseline gap-2">
+              <div className="mt-1.5 flex items-baseline gap-2">
                 <span className="text-2xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                   {data.summary.totalPatients.toLocaleString()}
                 </span>
@@ -135,16 +135,16 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-3.5 dark:border-[#1F2937] dark:bg-[#111827]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                   Avg Patients / Doctor
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                  <Activity className="h-4 w-4" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                  <Activity className="h-3.5 w-3.5" />
                 </span>
               </div>
-              <div className="mt-2 flex items-baseline gap-2">
+              <div className="mt-1.5 flex items-baseline gap-2">
                 <span className="text-2xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                   {data.summary.avgPatientsPerDoctor}
                 </span>
@@ -154,16 +154,16 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-3.5 dark:border-[#1F2937] dark:bg-[#111827]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                   Critical Cases
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-600 dark:bg-red-950/70 dark:text-red-400">
-                  <AlertTriangle className="h-4 w-4" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-red-50 text-red-600 dark:bg-red-950/70 dark:text-red-400">
+                  <AlertTriangle className="h-3.5 w-3.5" />
                 </span>
               </div>
-              <div className="mt-2 flex items-baseline gap-2">
+              <div className="mt-1.5 flex items-baseline gap-2">
                 <span className="text-2xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                   {data.summary.criticalPatients}
                 </span>
@@ -174,24 +174,16 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Primary Charts */}
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <AdmissionsTrendChart data={data.dateBasedStats} />
-            </div>
-            <div className="lg:col-span-5">
-              <PatientsPerDoctorChart data={data.patientsPerDoctor} />
-            </div>
+          {/* Primary Charts — exact 50/50 split aligned with KPI center gutter */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <AdmissionsTrendChart data={data.dateBasedStats} />
+            <PatientsPerDoctorChart data={data.patientsPerDoctor} />
           </div>
 
-          {/* Secondary Breakdown & Recent Patient Visits */}
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <ConditionBreakdownChart data={data.conditionBreakdown} />
-            </div>
-            <div className="lg:col-span-7">
-              <RecentPatientsCard patients={data.recentPatients} />
-            </div>
+          {/* Secondary Breakdown & Recent Patient Visits — exact 50/50 split */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <ConditionBreakdownChart data={data.conditionBreakdown} />
+            <RecentPatientsCard patients={data.recentPatients} />
           </div>
 
           {/* Top Active Doctors */}

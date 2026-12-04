@@ -28,8 +28,8 @@ export const AdmissionsTrendChart = React.memo(function AdmissionsTrendChart({
   const isDark = theme === 'dark';
 
   return (
-    <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 dark:border-[#1F2937] dark:bg-[#111827]">
-      <div className="mb-4 flex items-center justify-between gap-2">
+    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
+      <div className="mb-3 flex items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             Patient Admissions Over Time
@@ -50,7 +50,7 @@ export const AdmissionsTrendChart = React.memo(function AdmissionsTrendChart({
         </div>
       </div>
 
-      <div className="h-[210px] w-full">
+      <div className="h-[190px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
             <defs>

@@ -25,11 +25,11 @@ export const PatientsPerDoctorChart = React.memo(
     const { theme } = useTheme();
     const isDark = theme === 'dark';
 
-    const chartData = data.slice(0, 6);
+    const chartData = data.slice(0, 7);
 
     return (
-      <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 dark:border-[#1F2937] dark:bg-[#111827]">
-        <div className="mb-4">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
+        <div className="mb-3">
           <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             Patients per Doctor
           </h2>
@@ -38,7 +38,7 @@ export const PatientsPerDoctorChart = React.memo(
           </p>
         </div>
 
-        <div className="h-[210px] w-full">
+        <div className="h-[190px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartData}

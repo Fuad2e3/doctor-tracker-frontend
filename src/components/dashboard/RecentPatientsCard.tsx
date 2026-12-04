@@ -13,8 +13,8 @@ export const RecentPatientsCard = React.memo(function RecentPatientsCard({
   patients: Patient[];
 }) {
   return (
-    <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 dark:border-[#1F2937] dark:bg-[#111827]">
-      <div className="mb-4 flex items-center justify-between gap-2">
+    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
+      <div className="mb-3 flex items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             Recent Patient Visits

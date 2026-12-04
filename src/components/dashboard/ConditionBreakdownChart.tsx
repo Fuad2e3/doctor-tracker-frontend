@@ -30,8 +30,8 @@ export const ConditionBreakdownChart = React.memo(
         : [{ condition: 'Stable' as PatientCondition, count: 1, percentage: 0 }];
 
     return (
-      <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 dark:border-[#1F2937] dark:bg-[#111827]">
-        <div className="mb-4">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
+        <div className="mb-3">
           <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             Patient Condition Breakdown
           </h2>
@@ -41,7 +41,7 @@ export const ConditionBreakdownChart = React.memo(
         </div>
 
         <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-12">
-          <div className="h-[200px] w-full sm:col-span-5">
+          <div className="h-[185px] w-full sm:col-span-5">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
