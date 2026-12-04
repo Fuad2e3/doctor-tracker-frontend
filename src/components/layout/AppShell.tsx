@@ -110,7 +110,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {user?.name || (isLoading ? 'Loading...' : 'Admin User')}
               </p>
               <p className="truncate text-xs text-[#64748B] dark:text-[#94A3B8]">
-                {user?.email || 'admin@doctortracker.io'}
+                {user?.email || ''}
               </p>
             </div>
           </div>

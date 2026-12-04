@@ -9,7 +9,6 @@ import {
   Lock,
   Mail,
   Moon,
-  Sparkles,
   Sun,
   User as UserIcon,
 } from 'lucide-react';
@@ -39,7 +38,6 @@ export default function LoginPage() {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<AuthFormValues>({
     resolver: zodResolver(authSchema),
@@ -49,13 +47,6 @@ export default function LoginPage() {
       password: '',
     },
   });
-
-  const fillDemoAdmin = () => {
-    setMode('login');
-    setErrorMessage(null);
-    setValue('email', 'admin@doctortracker.io', { shouldValidate: true });
-    setValue('password', 'Admin@1234', { shouldValidate: true });
-  };
 
   const onSubmit = async (values: AuthFormValues) => {
     setErrorMessage(null);
@@ -124,27 +115,6 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {mode === 'login' && (
-          <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-teal-200 bg-[#F0FDFA] px-3.5 py-2.5 dark:border-teal-900/70 dark:bg-[#042F2E]/70">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-[#0F766E] dark:text-[#5EEAD4]">
-                Demo Admin Ready
-              </p>
-              <p className="truncate text-[11px] text-teal-700/90 dark:text-teal-300/80">
-                admin@doctortracker.io
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={fillDemoAdmin}
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#0D9488] px-3 text-xs font-medium text-white transition-colors hover:bg-[#0F766E]"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              Fill Demo
-            </button>
-          </div>
-        )}
-
         {errorMessage && (
           <div
             role="alert"
@@ -190,7 +160,7 @@ export default function LoginPage() {
                 id="email"
                 type="email"
                 autoComplete="email"
-                placeholder="admin@doctortracker.io"
+                placeholder="you@clinic.org"
                 {...register('email')}
                 className="h-11 w-full rounded-xl border border-[#E2E8F0] bg-white pl-10 pr-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 dark:border-[#1F2937] dark:bg-[#0B1120] dark:text-[#F8FAFC]"
               />

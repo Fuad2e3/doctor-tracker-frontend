@@ -41,9 +41,7 @@ npm run build
 npm run start
 ```
 
-Open `http://localhost:3000` and sign in with the seeded demo admin credentials (or click **Fill Demo** on `/login`):
-- **Email:** `admin@doctortracker.io`
-- **Password:** `Admin@1234`
+Open `http://localhost:3000` and sign in with the admin account configured in your backend `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`), or click **Register** on `/login` to create a new administrator account.
 
 ### 3. VPS Deployment (PM2 + Nginx/Caddy)
 
