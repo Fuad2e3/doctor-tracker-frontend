@@ -110,7 +110,7 @@ export default function DashboardPage() {
                 <span className="text-3xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                   {data.summary.totalDoctors}
                 </span>
-                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium tabular-nums text-emerald-700 dark:bg-emerald-950/90 dark:text-emerald-300">
+                <span className="whitespace-nowrap rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium tabular-nums text-emerald-700 dark:bg-emerald-950/90 dark:text-emerald-300">
                   +{data.summary.newDoctorsInRange} in range
                 </span>
               </div>
@@ -129,7 +129,7 @@ export default function DashboardPage() {
                 <span className="text-3xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                   {data.summary.totalPatients.toLocaleString()}
                 </span>
-                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium tabular-nums text-emerald-700 dark:bg-emerald-950/90 dark:text-emerald-300">
+                <span className="whitespace-nowrap rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium tabular-nums text-emerald-700 dark:bg-emerald-950/90 dark:text-emerald-300">
                   +{data.summary.newPatientsInRange} visits
                 </span>
               </div>
@@ -167,7 +167,7 @@ export default function DashboardPage() {
                 <span className="text-3xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
                   {data.summary.criticalPatients}
                 </span>
-                <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-950/90 dark:text-red-300">
+                <span className="whitespace-nowrap rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-950/90 dark:text-red-300">
                   Priority care
                 </span>
               </div>
