@@ -11,7 +11,7 @@ export default function PortalLayout({
 }) {
   const { user, isLoading } = useAuth();
 
-  if (isLoading && !user) {
+  if (isLoading || !user) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1120]">
         <div className="flex flex-col items-center gap-3">
