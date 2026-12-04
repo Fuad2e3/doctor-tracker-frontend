@@ -42,10 +42,10 @@ export const RecentPatientsCard = React.memo(function RecentPatientsCard({
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold uppercase tracking-wide text-[#64748B] dark:border-[#1F2937] dark:text-[#94A3B8]">
-                  <th className="pb-2.5 pr-3">Patient</th>
-                  <th className="pb-2.5 pr-3">Diagnosis</th>
-                  <th className="pb-2.5 pr-3">Condition</th>
-                  <th className="pb-2.5 pr-3">Doctor</th>
+                  <th className="pb-2.5 pr-2">Patient</th>
+                  <th className="pb-2.5 pr-2">Diagnosis</th>
+                  <th className="pb-2.5 pr-2">Condition</th>
+                  <th className="pb-2.5 pr-2">Doctor</th>
                   <th className="pb-2.5 text-right">Date</th>
                 </tr>
               </thead>
@@ -61,21 +61,21 @@ export const RecentPatientsCard = React.memo(function RecentPatientsCard({
                       key={patient._id}
                       className="transition-colors hover:bg-[#F8FAFC] dark:hover:bg-[#1F2937]/40"
                     >
-                      <td className="py-2.5 pr-3">
-                        <div className="flex items-center gap-2.5">
+                      <td className="py-2.5 pr-2">
+                        <div className="flex items-center gap-2">
                           <InitialAvatar name={patient.name} size="sm" />
-                          <span className="max-w-[115px] truncate font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                          <span className="max-w-[92px] truncate font-semibold text-[#0F172A] xl:max-w-[125px] dark:text-[#F8FAFC]">
                             {patient.name}
                           </span>
                         </div>
                       </td>
-                      <td className="max-w-[130px] truncate py-2.5 pr-3 text-[#475569] dark:text-[#CBD5E1]">
+                      <td className="max-w-[90px] truncate py-2.5 pr-2 text-[#475569] xl:max-w-[130px] dark:text-[#CBD5E1]">
                         {patient.diagnosis}
                       </td>
-                      <td className="py-2.5 pr-3">
+                      <td className="py-2.5 pr-2">
                         <ConditionBadge condition={patient.condition} />
                       </td>
-                      <td className="max-w-[125px] truncate py-2.5 pr-3 text-[#475569] dark:text-[#CBD5E1]">
+                      <td className="max-w-[88px] truncate py-2.5 pr-2 text-[#475569] xl:max-w-[125px] dark:text-[#CBD5E1]">
                         {doctorInfo ? doctorInfo.name : '—'}
                       </td>
                       <td className="whitespace-nowrap py-2.5 text-right tabular-nums text-[#64748B] dark:text-[#94A3B8]">

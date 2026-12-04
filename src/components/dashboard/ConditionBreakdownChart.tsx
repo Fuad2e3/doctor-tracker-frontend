@@ -40,8 +40,8 @@ export const ConditionBreakdownChart = React.memo(
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-2">
-          <div className="h-[210px] w-full">
+        <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-12">
+          <div className="h-[200px] w-full sm:col-span-5">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -50,8 +50,8 @@ export const ConditionBreakdownChart = React.memo(
                   nameKey="condition"
                   cx="50%"
                   cy="50%"
-                  innerRadius={52}
-                  outerRadius={80}
+                  innerRadius={46}
+                  outerRadius={72}
                   paddingAngle={nonZero.length > 1 ? 3 : 0}
                   stroke="none"
                 >
@@ -83,20 +83,20 @@ export const ConditionBreakdownChart = React.memo(
             </ResponsiveContainer>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-2 sm:col-span-7">
             {data.map((item) => (
               <div
                 key={item.condition}
-                className="flex items-center justify-between rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm dark:border-[#1F2937]"
+                className="flex items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] px-2.5 py-2 text-xs dark:border-[#1F2937]"
               >
                 <span className="flex items-center gap-2 font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                   <span
-                    className="h-2.5 w-2.5 rounded-full"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
                     style={{ backgroundColor: CONDITION_COLORS[item.condition] }}
                   />
                   {item.condition}
                 </span>
-                <span className="tabular-nums text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
+                <span className="whitespace-nowrap tabular-nums font-semibold text-[#64748B] dark:text-[#94A3B8]">
                   {item.count} ({item.percentage}%)
                 </span>
               </div>

@@ -25,7 +25,7 @@ export const PatientsPerDoctorChart = React.memo(
     const { theme } = useTheme();
     const isDark = theme === 'dark';
 
-    const chartData = data.slice(0, 7);
+    const chartData = data.slice(0, 6);
 
     return (
       <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 dark:border-[#1F2937] dark:bg-[#111827]">
