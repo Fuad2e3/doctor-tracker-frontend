@@ -38,7 +38,7 @@ export const PatientsPerDoctorChart = React.memo(
           </p>
         </div>
 
-        <div className="h-[270px] w-full">
+        <div className="h-[230px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartData}

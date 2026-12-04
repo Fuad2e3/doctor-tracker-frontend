@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   title: 'Doctor Tracker — Clinical Admin Portal',
   description:
     'Secure administrative portal for managing doctors, patient records, and real-time clinical analytics.',
+  icons: {
+    icon: '/favicon.svg',
+  },
 };
 
 export default function RootLayout({

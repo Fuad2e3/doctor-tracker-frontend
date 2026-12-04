@@ -96,7 +96,7 @@ export default function DashboardPage() {
       ) : data ? (
         <>
           {/* KPI Summary Row */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 transition-colors hover:border-teal-300 dark:border-[#1F2937] dark:bg-[#111827] dark:hover:border-teal-800">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-[#64748B] dark:text-[#94A3B8]">
