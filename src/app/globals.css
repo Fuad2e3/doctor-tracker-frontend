@@ -8,6 +8,10 @@
     scroll-behavior: smooth;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-[#F8FAFC] text-[#0F172A] antialiased transition-colors duration-200 dark:bg-[#0B1120] dark:text-[#F8FAFC];
   }

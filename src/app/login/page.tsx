@@ -75,7 +75,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 py-12 dark:bg-[#0B1120]">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:20px_20px] px-4 py-12 dark:bg-[#0B1120] dark:bg-[radial-gradient(#1E293B_1px,transparent_1px)]">
       <button
         type="button"
         onClick={toggleTheme}
@@ -252,6 +252,11 @@ export default function LoginPage() {
               </button>
             </>
           )}
+        </div>
+
+        <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
+          <Lock className="h-3 w-3 text-[#0D9488] dark:text-[#14B8A6]" />
+          <span>Protected Admin Portal • JWT Secured</span>
         </div>
       </div>
     </div>

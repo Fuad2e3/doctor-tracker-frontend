@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import React, { useCallback, useState } from 'react';
 import { PatientFormModal } from '@/components/patients/PatientFormModal';
+import { InitialAvatar } from '@/components/ui/Avatar';
 import { ConditionBadge } from '@/components/ui/Badge';
 import { ConfirmDeleteModal } from '@/components/ui/ConfirmDeleteModal';
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState';
@@ -45,13 +46,18 @@ const PatientTableRow = React.memo(function PatientTableRow({
   return (
     <tr className="transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
       <td className="px-5 py-4">
-        <p className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-          {patient.name}
-        </p>
-        <p className="text-xs tabular-nums text-[#64748B] dark:text-[#94A3B8]">
-          {patient.phone}
-          {patient.email ? ` • ${patient.email}` : ''}
-        </p>
+        <div className="flex items-center gap-3">
+          <InitialAvatar name={patient.name} />
+          <div className="min-w-0">
+            <p className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+              {patient.name}
+            </p>
+            <p className="truncate text-xs tabular-nums text-[#64748B] dark:text-[#94A3B8]">
+              {patient.phone}
+              {patient.email ? ` • ${patient.email}` : ''}
+            </p>
+          </div>
+        </div>
       </td>
       <td className="px-4 py-4 text-sm tabular-nums text-[#0F172A] dark:text-slate-200">
         {patient.age} yrs • {patient.gender}
@@ -321,6 +327,9 @@ export default function PatientsPage() {
             </select>
 
             <div className="flex items-center gap-1.5">
+              <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+                Date:
+              </span>
               <input
                 type="date"
                 aria-label="From date"
@@ -430,13 +439,16 @@ export default function PatientsPage() {
               return (
                 <div key={patient._id} className="space-y-2.5 p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="truncate font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-                        {patient.name}
-                      </p>
-                      <p className="text-xs tabular-nums text-[#64748B] dark:text-[#94A3B8]">
-                        {patient.age} yrs • {patient.gender} • {patient.phone}
-                      </p>
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <InitialAvatar name={patient.name} size="sm" />
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                          {patient.name}
+                        </p>
+                        <p className="text-xs tabular-nums text-[#64748B] dark:text-[#94A3B8]">
+                          {patient.age} yrs • {patient.gender} • {patient.phone}
+                        </p>
+                      </div>
                     </div>
                     <ConditionBadge condition={patient.condition} />
                   </div>

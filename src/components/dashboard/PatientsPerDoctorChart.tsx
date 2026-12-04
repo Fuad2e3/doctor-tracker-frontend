@@ -51,6 +51,7 @@ export const PatientsPerDoctorChart = React.memo(
               />
               <XAxis
                 dataKey="shortName"
+                interval={0}
                 tick={{ fontSize: 11, fill: isDark ? '#94A3B8' : '#64748B' }}
                 tickLine={false}
                 axisLine={false}

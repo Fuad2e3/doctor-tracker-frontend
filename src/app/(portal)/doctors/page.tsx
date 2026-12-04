@@ -14,6 +14,7 @@ import { useSearchParams } from 'next/navigation';
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { DoctorFormModal } from '@/components/doctors/DoctorFormModal';
 import { DoctorPatientsDrawer } from '@/components/doctors/DoctorPatientsDrawer';
+import { InitialAvatar } from '@/components/ui/Avatar';
 import { SpecializationBadge } from '@/components/ui/Badge';
 import { ConfirmDeleteModal } from '@/components/ui/ConfirmDeleteModal';
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState';
@@ -38,12 +39,21 @@ const DoctorTableRow = React.memo(function DoctorTableRow({
   return (
     <tr className="transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
       <td className="px-5 py-4">
-        <p className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-          {doctor.name}
-        </p>
-        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
-          {doctor.email}
-        </p>
+        <div className="flex items-center gap-3">
+          <InitialAvatar name={doctor.name} />
+          <div className="min-w-0">
+            <button
+              type="button"
+              onClick={() => onSelectPatients(doctor)}
+              className="text-left font-semibold text-[#0F172A] transition-colors hover:text-[#0D9488] focus-visible:outline-none focus-visible:underline dark:text-[#F8FAFC] dark:hover:text-[#14B8A6]"
+            >
+              {doctor.name}
+            </button>
+            <p className="truncate text-xs text-[#64748B] dark:text-[#94A3B8]">
+              {doctor.email}
+            </p>
+          </div>
+        </div>
       </td>
       <td className="px-4 py-4">
         <SpecializationBadge label={doctor.specialization} />
@@ -306,6 +316,9 @@ function DoctorsContent() {
             </select>
 
             <div className="flex items-center gap-1.5">
+              <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+                Date:
+              </span>
               <input
                 type="date"
                 aria-label="From date"
@@ -425,13 +438,20 @@ function DoctorsContent() {
             {doctors.map((doctor) => (
               <div key={doctor._id} className="space-y-3 p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="truncate font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-                      {doctor.name}
-                    </p>
-                    <p className="truncate text-xs text-[#64748B] dark:text-[#94A3B8]">
-                      {doctor.email}
-                    </p>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <InitialAvatar name={doctor.name} size="sm" />
+                    <div className="min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => setDrawerDoctor(doctor)}
+                        className="truncate text-left font-semibold text-[#0F172A] hover:text-[#0D9488] dark:text-[#F8FAFC]"
+                      >
+                        {doctor.name}
+                      </button>
+                      <p className="truncate text-xs text-[#64748B] dark:text-[#94A3B8]">
+                        {doctor.email}
+                      </p>
+                    </div>
                   </div>
                   <SpecializationBadge label={doctor.specialization} />
                 </div>
