@@ -13,7 +13,7 @@ export const RecentPatientsCard = React.memo(function RecentPatientsCard({
   patients: Patient[];
 }) {
   return (
-    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
+    <div className="flex h-full flex-col rounded-xl border border-[#E2E8F0] bg-white p-4 dark:border-[#1F2937] dark:bg-[#111827]">
       <div className="mb-3 flex items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
@@ -46,7 +46,7 @@ export const RecentPatientsCard = React.memo(function RecentPatientsCard({
                   <th className="pb-2.5 pr-2">Diagnosis</th>
                   <th className="pb-2.5 pr-2">Condition</th>
                   <th className="pb-2.5 pr-2">Doctor</th>
-                  <th className="pb-2.5 text-right">Date</th>
+                  <th className="hidden pb-2.5 text-right xl:table-cell">Date</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1F2937]">
@@ -75,10 +75,10 @@ export const RecentPatientsCard = React.memo(function RecentPatientsCard({
                       <td className="py-2.5 pr-2">
                         <ConditionBadge condition={patient.condition} />
                       </td>
-                      <td className="max-w-[88px] truncate py-2.5 pr-2 text-[#475569] xl:max-w-[125px] dark:text-[#CBD5E1]">
+                      <td className="max-w-[95px] truncate py-2.5 pr-2 text-[#475569] xl:max-w-[125px] dark:text-[#CBD5E1]">
                         {doctorInfo ? doctorInfo.name : '—'}
                       </td>
-                      <td className="whitespace-nowrap py-2.5 text-right tabular-nums text-[#64748B] dark:text-[#94A3B8]">
+                      <td className="hidden whitespace-nowrap py-2.5 text-right tabular-nums text-[#64748B] xl:table-cell dark:text-[#94A3B8]">
                         {new Date(patient.visitDate).toLocaleDateString('en-US', {
                           month: 'short',
                           day: '2-digit',
