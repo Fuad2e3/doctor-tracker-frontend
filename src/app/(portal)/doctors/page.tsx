@@ -51,14 +51,14 @@ const DoctorTableRow = React.memo(function DoctorTableRow({
       <td className="px-4 py-4 text-sm text-[#0F172A] dark:text-slate-200">
         {doctor.hospital}
       </td>
-      <td className="px-4 py-4 text-sm tabular-nums text-[#64748B] dark:text-[#94A3B8]">
+      <td className="whitespace-nowrap px-4 py-4 text-sm tabular-nums text-[#64748B] dark:text-[#94A3B8]">
         {doctor.phone}
       </td>
       <td className="px-4 py-4">
         <button
           type="button"
           onClick={() => onSelectPatients(doctor)}
-          className="inline-flex h-8 items-center rounded-full bg-[#F0FDFA] px-3 text-xs font-semibold tabular-nums text-[#0D9488] transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] dark:bg-[#042F2E] dark:text-[#5EEAD4] dark:hover:bg-teal-900/70"
+          className="inline-flex h-8 whitespace-nowrap items-center rounded-full bg-[#F0FDFA] px-3 text-xs font-semibold tabular-nums text-[#0D9488] transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] dark:bg-[#042F2E] dark:text-[#5EEAD4] dark:hover:bg-teal-900/70"
         >
           {doctor.patientCount ?? 0} Patients
         </button>
@@ -222,8 +222,8 @@ function DoctorsContent() {
 
       {/* Filter & Search Toolbar (2-line compact on mobile, single bar on desktop) */}
       <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 dark:border-[#1F2937] dark:bg-[#111827]">
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
-          <div className="relative flex-1">
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:flex-wrap lg:items-center">
+          <div className="relative min-w-[240px] flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
             <input
               type="text"

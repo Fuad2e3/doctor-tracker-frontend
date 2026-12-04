@@ -224,8 +224,8 @@ export default function PatientsPage() {
 
       {/* Filter Toolbar */}
       <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 dark:border-[#1F2937] dark:bg-[#111827]">
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
-          <div className="relative flex-1">
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:flex-wrap lg:items-center">
+          <div className="relative min-w-[240px] flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
             <input
               type="text"
